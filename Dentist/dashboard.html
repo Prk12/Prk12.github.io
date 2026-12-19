@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic desk — SmileCare Dental Studio</title>
+  <meta name="claude:search" content="Dental clinic management dashboard for reception and doctors: the day’s patient queue with status buttons, a day and week appointment calendar from 10 AM to 10 PM with lunch blocked, patient histories, visit reports with a tooth chart, and fee totals. Dark sidebar with teal accents, like a clinic scheduling or practice management app.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1f33">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/dashboard.css" rel="stylesheet">
+</head>
+<body class="app">
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a class="logo" href="index.html" target="_blank" rel="noopener" title="Open the patient website"><span class="logo-mark"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M20 6C12 6 6 12 6 21c0 6 2 10 4 15 2 6 2 22 8 22 5 0 4-14 9-14h10c5 0 4 14 9 14 6 0 6-16 8-22 2-5 4-9 4-15 0-9-6-15-14-15-5 0-8 3-12 3s-7-3-12-3z"/></svg></span><span>SmileCare<small id="roleLabel">Clinic desk</small></span></a>
+    <button class="btn btn-glow side-new" data-new><i class="bi bi-plus-lg me-1"></i>New appointment</button>
+    <nav class="side-nav">
+      <button data-view="today" class="active"><i class="bi bi-house-heart"></i>Today<span class="count" id="navTodayCount">0</span></button>
+      <button data-view="calendar"><i class="bi bi-calendar3"></i>Calendar</button>
+      <button data-view="patients"><i class="bi bi-people"></i>Patients</button>
+      <button data-view="reports"><i class="bi bi-file-earmark-bar-graph"></i>Reports</button>
+    </nav>
+    <div class="side-user"><span class="avatar" id="meAvatar">P</span><div><b id="meName">—</b><small id="meRole">—</small></div></div>
+    <div class="side-foot">
+      <a class="btn btn-sm btn-outline-light" href="index.html" target="_blank" rel="noopener"><i class="bi bi-globe me-1"></i>Website</a>
+      <button class="btn btn-sm btn-light" id="logoutBtn"><i class="bi bi-box-arrow-right me-1"></i>Log out</button>
+    </div>
+    <button class="btn btn-link btn-sm text-secondary p-0" id="resetDemo" title="Delete all data in this browser and load fresh sample data"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset demo data</button>
+  </aside>
+  <div class="side-backdrop" id="sideBackdrop"></div>
+
+  <div>
+    <!-- Topbar -->
+    <header class="topbar-app">
+      <button class="icon-btn d-lg-none" id="menuBtn" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <div class="me-auto"><h1 id="pageTitle">Today</h1><div class="sub" id="clock"></div></div>
+      <div class="dropdown">
+        <button class="icon-btn" id="bellBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="New online bookings"><i class="bi bi-bell"></i><span class="badge-dot d-none" id="bellCount">0</span></button>
+        <div class="dropdown-menu dropdown-menu-end notif-menu" id="notifMenu"></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ============ TODAY ============ -->
+      <section class="view active" id="view-today">
+        <div class="hello mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 position-relative" style="z-index:1">
+            <div><h2 id="helloText">Good morning</h2><div class="opacity-75" id="helloSub"></div></div>
+            <span class="pill" id="clinicPill"><i class="bi bi-circle-fill"></i>Open</span>
+          </div>
+        </div>
+        <div class="row g-3 mb-4" id="statRow"></div>
+        <div class="row g-4">
+          <div class="col-xl-8">
+            <div class="panel">
+              <div class="panel-head"><h5><i class="bi bi-list-ol text-brand me-2"></i><span id="queueTitle">Today's patients</span></h5>
+                <div class="d-flex gap-2 align-items-center"><span class="small text-secondary d-none d-md-inline" id="queueHint">Tap a name to see details</span>
+                <button class="btn btn-sm btn-light border d-none" id="clearFilter"><i class="bi bi-x"></i> Show all</button></div></div>
+              <div id="queue"></div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="panel mb-4" id="upNextPanel"></div>
+            <div class="panel mb-4" id="newBookingsPanel"></div>
+            <div class="panel"><div class="panel-head"><h5><i class="bi bi-lightning-charge text-brand me-2"></i>Next free time</h5></div><div class="panel-body py-2" id="freeList"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CALENDAR ============ -->
+      <section class="view" id="view-calendar">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="cal-toolbar">
+              <button class="btn btn-light border" id="calPrev" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+              <button class="btn btn-light border fw-bold" id="calToday">Today</button>
+              <button class="btn btn-light border" id="calNext" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+              <input type="date" class="form-control" id="calDate" style="width:auto">
+              <span class="date-label" id="calLabel"></span>
+            </div>
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <select class="form-select" id="calDoctor" style="width:auto"></select>
+              <div class="seg"><button data-cv="day" class="active">Day</button><button data-cv="week">Week</button></div>
+            </div>
+          </div>
+          <div class="px-3 py-2 border-bottom d-flex flex-wrap justify-content-between gap-2 align-items-center">
+            <div class="doc-legend" id="docLegend"></div>
+            <span class="small text-secondary"><i class="bi bi-hand-index me-1"></i>Tap an empty box to book · tap a booking to open it</span>
+          </div>
+          <div class="cal-wrap" id="calWrap"><div class="cal" id="cal"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ PATIENTS ============ -->
+      <section class="view" id="view-patients">
+        <div class="panel">
+          <div class="panel-head">
+            <h5><i class="bi bi-people text-brand me-2"></i>All patients <span class="text-secondary fw-normal" id="patCount"></span></h5>
+            <div class="input-group" style="max-width:360px"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><input class="form-control" id="patSearch" placeholder="Search name or mobile number"></div>
+          </div>
+          <div class="table-responsive"><table class="table table-clean"><thead><tr><th>Patient</th><th>Mobile</th><th>Age / Gender</th><th>Visits</th><th>Last visit</th><th>Next appointment</th></tr></thead><tbody id="patTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ============ REPORTS ============ -->
+      <section class="view" id="view-reports">
+        <div class="panel mb-4">
+          <div class="panel-body d-flex flex-wrap gap-3 align-items-end">
+            <div><label class="form-label small" for="rFrom">From</label><input type="date" class="form-control" id="rFrom"></div>
+            <div><label class="form-label small" for="rTo">To</label><input type="date" class="form-control" id="rTo"></div>
+            <div><label class="form-label small" for="rDoctor">Doctor</label><select class="form-select" id="rDoctor"></select></div>
+            <div class="flex-grow-1"><label class="form-label small" for="rSearch">Patient</label><input class="form-control" id="rSearch" placeholder="Search name or mobile"></div>
+            <div class="d-flex gap-2"><div class="seg" id="rQuick"><button data-q="today">Today</button><button data-q="week">7 days</button><button data-q="month" class="active">This month</button></div>
+            <button class="btn btn-outline-primary" id="rCsv"><i class="bi bi-download me-1"></i>Excel / CSV</button></div>
+          </div>
+        </div>
+        <div class="row g-3 mb-4" id="rStats"></div>
+        <div class="row g-4">
+          <div class="col-xl-8"><div class="panel"><div class="panel-head"><h5><i class="bi bi-file-earmark-medical text-brand me-2"></i>Visit reports</h5><span class="small text-secondary">Tap a row to open &amp; print</span></div>
+            <div class="table-responsive"><table class="table table-clean"><thead><tr><th>Date</th><th>Patient</th><th>Doctor</th><th>Treatment</th><th>Fee</th><th>Payment</th></tr></thead><tbody id="rTable"></tbody></table></div></div></div>
+          <div class="col-xl-4"><div class="panel"><div class="panel-head"><h5><i class="bi bi-bar-chart text-brand me-2"></i>Top treatments</h5></div><div class="panel-body" id="rBars"></div></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============ Appointment form (new / change) ============ -->
+<div class="modal fade" id="apptModal" tabindex="-1" aria-labelledby="apptTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="border-radius:22px">
+    <div class="modal-header"><h5 class="modal-title fw-bold" id="apptTitle">New appointment</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">
+      <form id="apptForm" novalidate>
+        <div class="row g-3">
+          <div class="col-12"><div class="small fw-bold text-brand text-uppercase">1 · Patient</div></div>
+          <div class="col-md-5">
+            <label class="form-label req" for="aPhone">Mobile number</label>
+            <div class="input-group"><span class="input-group-text">+91</span><input class="form-control" id="aPhone" inputmode="numeric" maxlength="10" placeholder="Type mobile first" required><div class="invalid-feedback">Enter a valid 10-digit mobile.</div></div>
+            <div class="form-text">Old patient? Their details fill in automatically.</div>
+          </div>
+          <div class="col-md-7"><label class="form-label req" for="aName">Full name</label><input class="form-control" id="aName" placeholder="Patient's full name" required><div class="invalid-feedback">Please enter the name.</div></div>
+          <div class="col-12 d-none" id="lookupHit"></div>
+          <div class="col-4 col-md-2"><label class="form-label" for="aAge">Age</label><input class="form-control" id="aAge" inputmode="numeric" maxlength="3"></div>
+          <div class="col-8 col-md-4"><label class="form-label">Gender</label>
+            <div class="d-flex gap-3 pt-2"><label class="form-check"><input class="form-check-input" type="radio" name="aGender" value="Female"> Female</label><label class="form-check"><input class="form-check-input" type="radio" name="aGender" value="Male"> Male</label><label class="form-check"><input class="form-check-input" type="radio" name="aGender" value="Other"> Other</label></div></div>
+          <div class="col-md-6"><label class="form-label" for="aEmail">Email <span class="text-secondary fw-normal">(optional)</span></label><input class="form-control" id="aEmail" type="email"><div class="invalid-feedback">Email doesn't look right.</div></div>
+          <div class="col-12"><label class="form-label">Medical history <span class="text-secondary fw-normal">(tap all that apply)</span></label><div class="hist-checks" id="aHistory"></div></div>
+
+          <div class="col-12 mt-4"><div class="small fw-bold text-brand text-uppercase">2 · Appointment</div></div>
+          <div class="col-md-4"><label class="form-label req" for="aDoctor">Doctor</label><select class="form-select" id="aDoctor"></select></div>
+          <div class="col-md-4"><label class="form-label req" for="aTreatment">Treatment</label><select class="form-select" id="aTreatment"></select></div>
+          <div class="col-md-4"><label class="form-label req" for="aDate">Date</label><input type="date" class="form-control" id="aDate" required></div>
+          <div class="col-12">
+            <label class="form-label req">Time <span class="text-secondary fw-normal">— grey = already booked</span></label>
+            <div id="aSlotsMsg"></div>
+            <div class="mini-slots" id="aSlots"></div>
+          </div>
+          <div class="col-12"><label class="form-label" for="aNotes">Notes / reason</label><textarea class="form-control" id="aNotes" rows="2" placeholder="e.g. Pain in upper right tooth"></textarea></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer"><button class="btn btn-light btn-lg" data-bs-dismiss="modal">Close</button><button class="btn btn-glow btn-lg px-4" id="apptSave"><i class="bi bi-check2-circle me-1"></i>Book appointment</button></div>
+  </div></div>
+</div>
+
+<!-- ============ Appointment details drawer ============ -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="apptDrawer" aria-labelledby="drawerTitle">
+  <div class="offcanvas-header border-bottom"><h5 class="offcanvas-title fw-bold" id="drawerTitle">Appointment</h5><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body" id="drawerBody"></div>
+</div>
+
+<!-- ============ Patient drawer ============ -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="patDrawer" aria-labelledby="patTitle">
+  <div class="offcanvas-header border-bottom"><h5 class="offcanvas-title fw-bold" id="patTitle">Patient</h5><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body" id="patBody"></div>
+</div>
+
+<!-- ============ Visit report form (doctor) ============ -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="repTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content" style="border-radius:22px">
+    <div class="modal-header"><div><h5 class="modal-title fw-bold" id="repTitle">Visit report</h5><div class="small text-secondary" id="repSub"></div></div><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">
+      <form id="repForm" novalidate>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <label class="form-label req" for="rComplaint">Problem told by patient</label>
+            <input class="form-control" id="rComplaint" placeholder="e.g. Pain while chewing, lower left" required>
+            <div class="quick-chips mt-2" data-for="rComplaint"><button type="button">Tooth pain</button><button type="button">Sensitivity</button><button type="button">Bleeding gums</button><button type="button">Routine check-up</button><button type="button">Broken tooth</button></div>
+
+            <label class="form-label req mt-3" for="rDiagnosis">Doctor's finding (diagnosis)</label>
+            <input class="form-control" id="rDiagnosis" placeholder="e.g. Deep caries on 36" required>
+            <div class="quick-chips mt-2" data-for="rDiagnosis"><button type="button">Dental caries</button><button type="button">Gingivitis</button><button type="button">Pulpitis</button><button type="button">Healthy teeth</button><button type="button">Impacted wisdom tooth</button></div>
+
+            <label class="form-label mt-3">Teeth treated <span class="text-secondary fw-normal">(tap the teeth)</span></label>
+            <div class="teeth-wrap">
+              <small>Upper jaw (right ← → left)</small>
+              <div class="teeth" id="teethUp"></div>
+              <div class="teeth-mid"></div>
+              <div class="teeth lower" id="teethLow"></div>
+              <small>Lower jaw (right ← → left)</small>
+            </div>
+
+            <label class="form-label req mt-3" for="rTreatmentDone">Treatment done today</label>
+            <input class="form-control" id="rTreatmentDone" required>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label">Medicines</label>
+            <div id="medRows"></div>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="addMed"><i class="bi bi-plus"></i> Add medicine</button>
+            <div class="quick-chips mt-2" id="medQuick"><button type="button" data-m="Amoxicillin 500 mg|1-0-1|5">Amoxicillin</button><button type="button" data-m="Paracetamol 650 mg|When needed|3">Paracetamol</button><button type="button" data-m="Ibuprofen 400 mg|1-0-1 after food|3">Ibuprofen</button><button type="button" data-m="Chlorhexidine mouthwash|Twice daily|7">Mouthwash</button><button type="button" data-m="Sensodyne toothpaste|Twice daily|30">Sensitivity paste</button></div>
+
+            <label class="form-label mt-3" for="rAdvice">Advice for patient</label>
+            <textarea class="form-control" id="rAdvice" rows="2"></textarea>
+            <div class="quick-chips mt-2" data-for="rAdvice" data-append="1"><button type="button">Don't eat for 1 hour.</button><button type="button">Avoid very hot or cold food.</button><button type="button">Brush twice daily.</button><button type="button">Use soft toothbrush.</button></div>
+
+            <div class="row g-3 mt-1">
+              <div class="col-6"><label class="form-label" for="rFee">Fee (₹)</label><input class="form-control" id="rFee" inputmode="numeric"></div>
+              <div class="col-6"><label class="form-label">Payment</label><div class="seg w-100" id="rPaid"><button type="button" data-p="1" class="flex-fill">Paid</button><button type="button" data-p="0" class="flex-fill active">Not paid</button></div></div>
+              <div class="col-12"><label class="form-label" for="rNext">Next visit <span class="text-secondary fw-normal">(optional)</span></label>
+                <div class="d-flex gap-2 flex-wrap"><input type="date" class="form-control" id="rNext" style="max-width:200px">
+                <div class="quick-chips align-items-center" id="nextQuick"><button type="button" data-d="3">3 days</button><button type="button" data-d="7">1 week</button><button type="button" data-d="30">1 month</button><button type="button" data-d="180">6 months</button></div></div>
+                <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="rBookNext" checked><label class="form-check-label" for="rBookNext">Open the booking form for this follow-up after saving</label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer"><button class="btn btn-light btn-lg" data-bs-dismiss="modal">Close</button><button class="btn btn-glow btn-lg px-4" id="repSave"><i class="bi bi-check2-circle me-1"></i>Save report &amp; complete visit</button></div>
+  </div></div>
+</div>
+
+<!-- ============ Printable report ============ -->
+<div class="modal fade" id="printModal" tabindex="-1" aria-label="Visit report" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="border-radius:22px">
+    <div class="modal-header"><h5 class="modal-title fw-bold">Visit report</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body p-4" id="printBody"></div>
+    <div class="modal-footer" id="printFoot"></div>
+  </div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

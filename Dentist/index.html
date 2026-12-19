@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmileCare Dental Studio — Book your dentist appointment online</title>
+  <meta name="claude:search" content="A dental clinic website where patients pick a treatment, a doctor and a free time slot to book an appointment online. Teal and white design with an animated smiling tooth, treatment cards, doctor profiles, reviews and FAQ. Similar to a clinic booking site or appointment scheduler.">
+  <meta name="description" content="Painless dental care open every day 10 AM to 10 PM. Check-ups, cleaning, root canal, braces, implants and kids dentistry. Book your appointment online in 60 seconds.">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Cpath fill='white' transform='translate(8 8) scale(.75)' d='M20 6C12 6 6 12 6 21c0 6 2 10 4 15 2 6 2 22 8 22 5 0 4-14 9-14h10c5 0 4 14 9 14 6 0 6-16 8-22 2-5 4-9 4-15 0-9-6-15-14-15-5 0-8 3-12 3s-7-3-12-3z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="site">
+
+  <!-- Top info bar -->
+  <div class="topbar py-2 d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span id="openState" class="status-dot">Open now</span>
+      <div class="d-flex gap-4">
+        <a href="tel:+919876543210"><i class="bi bi-telephone me-1"></i>+91 98765 43210</a>
+        <span><i class="bi bi-clock me-1"></i>Every day 10 AM – 10 PM · Lunch 2 – 4 PM</span>
+        <a href="login.html"><i class="bi bi-person-badge me-1"></i>Staff login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg site-nav py-3" id="siteNav">
+    <div class="container">
+      <a class="logo" href="#top">
+        <span class="logo-mark"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M20 6C12 6 6 12 6 21c0 6 2 10 4 15 2 6 2 22 8 22 5 0 4-14 9-14h10c5 0 4 14 9 14 6 0 6-16 8-22 2-5 4-9 4-15 0-9-6-15-14-15-5 0-8 3-12 3s-7-3-12-3z"/></svg></span>
+        <span>SmileCare<small>Dental Studio</small></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Open menu"><i class="bi bi-list fs-2"></i></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#treatments">Treatments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#book">Book</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctors">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2 flex-wrap flex-lg-nowrap">
+          <button class="btn btn-outline-primary text-nowrap" data-bs-toggle="modal" data-bs-target="#myBooking" aria-label="My booking"><i class="bi bi-search"></i><span class="d-lg-none d-xl-inline ms-1">My booking</span></button>
+          <a class="btn btn-glow text-nowrap" href="#book"><i class="bi bi-calendar-plus me-1"></i>Book<span class="d-lg-none d-xl-inline"> appointment</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="eyebrow" data-aos="fade-down"><i class="bi bi-shield-check text-brand"></i> Painless treatment · Sterilised tools</span>
+          <h1 data-aos="fade-up" data-aos-delay="100">Healthy smiles,<br><span class="hl">booked in 60 seconds.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 10 C 80 2, 200 2, 298 8" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span></h1>
+          <p class="lead" data-aos="fade-up" data-aos-delay="200">Pick your treatment, choose a free time and you're done — no phone calls, no waiting. Our caring dentists are here every day from 10 AM to 10 PM.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4" data-aos="fade-up" data-aos-delay="300">
+            <a href="#book" class="btn btn-glow btn-lg"><i class="bi bi-calendar-check me-2"></i>Book my visit</a>
+            <a href="tel:+919876543210" class="btn btn-light btn-lg border"><i class="bi bi-telephone me-2"></i>Call us</a>
+          </div>
+          <div class="trust" data-aos="fade-up" data-aos-delay="400">
+            <div><b><span data-count="4.9" data-dec="1">0</span>★</b><span>Google rating</span></div>
+            <div><b><span data-count="15000">0</span>+</b><span>Happy smiles</span></div>
+            <div><b><span data-count="12">0</span> yrs</b><span>Of experience</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-visual" data-aos="zoom-in" data-aos-delay="200">
+            <div class="hero-blob"></div>
+            <i class="bi bi-stars sparkle fs-2" style="left:22%;top:18%"></i>
+            <i class="bi bi-star-fill sparkle fs-5" style="right:24%;top:28%;animation-delay:-1s"></i>
+            <i class="bi bi-stars sparkle fs-4" style="right:30%;bottom:22%;animation-delay:-1.6s"></i>
+            <svg class="hero-tooth" viewBox="0 0 64 64"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dff5f2"/></linearGradient></defs><path fill="url(#tg)" d="M20 6C12 6 6 12 6 21c0 6 2 10 4 15 2 6 2 22 8 22 5 0 4-14 9-14h10c5 0 4 14 9 14 6 0 6-16 8-22 2-5 4-9 4-15 0-9-6-15-14-15-5 0-8 3-12 3s-7-3-12-3z"/><circle cx="24" cy="24" r="2.4" fill="#0b1f33"/><circle cx="40" cy="24" r="2.4" fill="#0b1f33"/><path d="M26 31c3 3 9 3 12 0" stroke="#0b1f33" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="19" cy="30" rx="3" ry="1.8" fill="#fda4af" opacity=".7"/><ellipse cx="45" cy="30" rx="3" ry="1.8" fill="#fda4af" opacity=".7"/></svg>
+            <div class="float-card c1"><span class="ic bg-brand-soft text-brand"><i class="bi bi-lightning-charge-fill"></i></span><div><small class="text-secondary">Next free time</small><b id="heroNext">Checking…</b></div></div>
+            <div class="float-card c2"><span class="ic" style="background:#fef3c7;color:#b45309"><i class="bi bi-star-fill"></i></span><div><b>4.9 / 5</b><small class="text-secondary">2,400+ reviews</small></div></div>
+            <div class="float-card c3"><span class="ic" style="background:#e0e7ff;color:#4f46e5"><i class="bi bi-emoji-smile-fill"></i></span><div><b>Painless care</b><small class="text-secondary">Kids love us too</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hours strip -->
+  <div class="container">
+    <div class="hours-strip row g-0" data-aos="fade-up">
+      <div class="col-md-4 item"><i class="bi bi-clock-history"></i><div><b>10:00 AM – 10:00 PM</b><small>Open every day</small></div></div>
+      <div class="col-md-4 item"><i class="bi bi-cup-hot"></i><div><b>2:00 PM – 4:00 PM</b><small>Lunch break (closed)</small></div></div>
+      <div class="col-md-4 item"><i class="bi bi-telephone-inbound"></i><div><b>+91 98765 43210</b><small>Emergency? Call or WhatsApp</small></div></div>
+    </div>
+  </div>
+
+  <!-- Treatments -->
+  <section class="section" id="treatments">
+    <div class="container">
+      <div class="sec-head" data-aos="fade-up">
+        <span class="tag">Our treatments</span>
+        <h2>Everything your smile needs, under one roof</h2>
+        <p>Tap <b>Book this</b> on any treatment to jump straight to booking.</p>
+      </div>
+      <div class="row g-4" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="section booking" id="book">
+    <div class="container">
+      <div class="sec-head" data-aos="fade-up">
+        <span class="tag">Online booking</span>
+        <h2>Book your appointment in 4 easy steps</h2>
+        <p>Grey times are already taken by other patients — just pick any white time that suits you.</p>
+      </div>
+
+      <div class="wizard" data-aos="fade-up">
+        <div class="wiz-steps" role="tablist">
+          <button class="wiz-step active" data-step="1"><span class="n"><span>1</span></span>Treatment</button>
+          <button class="wiz-step" data-step="2"><span class="n"><span>2</span></span>Doctor</button>
+          <button class="wiz-step" data-step="3"><span class="n"><span>3</span></span>Date &amp; time</button>
+          <button class="wiz-step" data-step="4"><span class="n"><span>4</span></span>Your details</button>
+        </div>
+
+        <div class="row g-0">
+          <div class="col-lg-8">
+            <div class="wiz-body">
+              <!-- Step 1 -->
+              <div class="wiz-pane active" data-pane="1">
+                <h3 class="wiz-title">What do you need help with?</h3>
+                <p class="wiz-sub">Not sure? Choose <b>Check-up &amp; Consultation</b> — the doctor will guide you.</p>
+                <div class="row g-3" id="pickTreatment"></div>
+              </div>
+              <!-- Step 2 -->
+              <div class="wiz-pane" data-pane="2">
+                <h3 class="wiz-title">Choose your doctor</h3>
+                <p class="wiz-sub">Pick <b>Any available doctor</b> to see the most free times.</p>
+                <div class="row g-3" id="pickDoctor"></div>
+              </div>
+              <!-- Step 3 -->
+              <div class="wiz-pane" data-pane="3">
+                <h3 class="wiz-title">Pick a date and time</h3>
+                <p class="wiz-sub">Each visit is about 30 minutes.</p>
+                <div class="date-strip" id="dateStrip"></div>
+                <div class="legend mb-1"><span><i></i>Free</span><span><i class="ls"></i>Your choice</span><span><i class="lb"></i>Already booked</span></div>
+                <div id="slotArea"></div>
+              </div>
+              <!-- Step 4 -->
+              <div class="wiz-pane" data-pane="4">
+                <h3 class="wiz-title">Almost done! Tell us about you</h3>
+                <p class="wiz-sub">We'll send your confirmation to this mobile number.</p>
+                <form id="detailsForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label req" for="fName">Full name</label>
+                      <input class="form-control form-control-lg" id="fName" autocomplete="name" placeholder="e.g. Aayushi Patel" required>
+                      <div class="invalid-feedback">Please enter your name.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label req" for="fPhone">Mobile number</label>
+                      <div class="input-group input-group-lg"><span class="input-group-text">+91</span>
+                        <input class="form-control" id="fPhone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile" required>
+                        <div class="invalid-feedback">Enter a valid 10-digit mobile number.</div></div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <label class="form-label" for="fAge">Age</label>
+                      <input class="form-control form-control-lg" id="fAge" inputmode="numeric" maxlength="3" placeholder="Age">
+                      <div class="invalid-feedback">Age 1–110.</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <label class="form-label" for="fGender">Gender</label>
+                      <select class="form-select form-select-lg" id="fGender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="fEmail">Email <span class="text-secondary fw-normal">(optional)</span></label>
+                      <input class="form-control form-control-lg" id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                      <div class="invalid-feedback">This email doesn't look right.</div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="fNotes">Anything the doctor should know? <span class="text-secondary fw-normal">(optional)</span></label>
+                      <textarea class="form-control" id="fNotes" rows="2" placeholder="e.g. Pain in lower left tooth since 2 days"></textarea>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <!-- Success -->
+              <div class="wiz-pane" data-pane="5">
+                <div class="success" id="successBox"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 p-3 p-lg-4 border-start-lg" id="summaryCol">
+            <div class="summary">
+              <h6><i class="bi bi-receipt me-1"></i> Your booking</h6>
+              <div class="sum-row"><i class="bi bi-heart-pulse"></i><div><small>Treatment</small><b id="sTreat" class="empty">Not chosen yet</b></div></div>
+              <div class="sum-row"><i class="bi bi-person-badge"></i><div><small>Doctor</small><b id="sDoc" class="empty">Not chosen yet</b></div></div>
+              <div class="sum-row"><i class="bi bi-calendar-event"></i><div><small>Date &amp; time</small><b id="sWhen" class="empty">Not chosen yet</b></div></div>
+              <div class="sum-row"><i class="bi bi-cash-coin"></i><div><small>Starts from (pay at clinic)</small><b id="sFee" class="empty">—</b></div></div>
+              <p class="small text-secondary mt-3 mb-0"><i class="bi bi-shield-lock me-1"></i>No advance payment. Free cancellation anytime.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wiz-foot" id="wizFoot">
+          <button class="btn btn-light btn-lg" id="btnBack" type="button"><i class="bi bi-arrow-left me-1"></i>Back</button>
+          <span class="small text-secondary d-none d-sm-inline" id="stepHint">Step 1 of 4</span>
+          <button class="btn btn-glow btn-lg" id="btnNext" type="button">Next <i class="bi bi-arrow-right ms-1"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section pb-4">
+    <div class="container">
+      <div class="sec-head" data-aos="fade-up"><span class="tag">How it works</span><h2>Your visit, made simple</h2></div>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up"><div class="how-step"><div class="num"><i class="bi bi-phone"></i><span>1</span></div><h5>Book online</h5><p class="text-secondary">Choose treatment, doctor and a free time. Takes less than a minute.</p></div></div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="120"><div class="how-step"><div class="num"><i class="bi bi-geo-alt"></i><span>2</span></div><h5>Visit the clinic</h5><p class="text-secondary">Show your Booking ID at reception. Please arrive 10 minutes early.</p></div></div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="240"><div class="how-step"><div class="num"><i class="bi bi-emoji-laughing"></i><span>3</span></div><h5>Smile again</h5><p class="text-secondary">Get treated and take home your report with medicines and advice.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors -->
+  <section class="section" id="doctors">
+    <div class="container">
+      <div class="sec-head" data-aos="fade-up"><span class="tag">Meet our team</span><h2>Gentle hands, expert care</h2><p>Experienced specialists who explain everything in simple words.</p></div>
+      <div class="row g-4" id="docGrid"></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section pt-0" id="reviews">
+    <div class="container">
+      <div class="sec-head" data-aos="fade-up"><span class="tag">Happy patients</span><h2>What our patients say</h2></div>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up"><div class="review"><div class="stars">★★★★★</div><p>“I was very scared of root canal, but it was completely painless. Booking online took 1 minute and there was no waiting.”</p><div class="d-flex align-items-center gap-2"><span class="avatar" style="width:40px;height:40px;background:#0d9488">NA</span><div><b>Nikunj A.</b><br><small class="text-secondary">Root canal</small></div></div></div></div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="120"><div class="review"><div class="stars">★★★★★</div><p>“My 7-year-old actually enjoyed the visit! The doctor was so patient and kind. Evening timings are perfect for working parents.”</p><div class="d-flex align-items-center gap-2"><span class="avatar" style="width:40px;height:40px;background:#ea580c">SK</span><div><b>Sneha K.</b><br><small class="text-secondary">Kids dentistry</small></div></div></div></div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="240"><div class="review"><div class="stars">★★★★★</div><p>“Clean clinic, clear explanation of costs and a printed report after every visit. My aligners are going great.”</p><div class="d-flex align-items-center gap-2"><span class="avatar" style="width:40px;height:40px;background:#6366f1">KM</span><div><b>Kabir M.</b><br><small class="text-secondary">Clear aligners</small></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section pt-0">
+    <div class="container" style="max-width:820px">
+      <div class="sec-head" data-aos="fade-up"><span class="tag">Questions</span><h2>Frequently asked</h2></div>
+      <div class="accordion" id="faq" data-aos="fade-up">
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">What are your clinic timings?</button></h3><div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">We are open every day from <b>10:00 AM to 10:00 PM</b>. The clinic is closed for lunch from <b>2:00 PM to 4:00 PM</b>.</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">Do I need to pay while booking?</button></h3><div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">No. Booking is free. You pay at the clinic after your treatment (cash, UPI or card).</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">How do I cancel or check my booking?</button></h3><div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Click <b>My booking</b> at the top, enter your Booking ID and mobile number. You can see the details or cancel it there.</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">The time I want is booked. What can I do?</button></h3><div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">The booking screen automatically shows you the <b>next free times</b>. You can also choose <b>Any available doctor</b> to see more options.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section pt-0" id="contact">
+    <div class="container">
+      <div class="cta-band mb-5" data-aos="zoom-in">
+        <div class="row align-items-center g-4 position-relative">
+          <div class="col-lg-8"><h2 class="mb-2">Tooth pain right now?</h2><p class="mb-0 opacity-75">Call us — we keep emergency slots free every day.</p></div>
+          <div class="col-lg-4 text-lg-end"><a href="tel:+919876543210" class="btn btn-light btn-lg fw-bold"><i class="bi bi-telephone-fill me-2"></i>Call now</a></div>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up"><div class="contact-card"><i class="bi bi-geo-alt"></i><div><b>Visit us</b><p class="text-secondary mb-0" id="cAddress"></p></div></div></div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="contact-card"><i class="bi bi-whatsapp"></i><div><b>Call / WhatsApp</b><p class="text-secondary mb-0"><a href="tel:+919876543210">+91 98765 43210</a><br><a href="https://wa.me/919876543210" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div></div></div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="contact-card"><i class="bi bi-clock"></i><div><b>Timings</b><p class="text-secondary mb-0">Every day 10 AM – 10 PM<br>Lunch break 2 PM – 4 PM</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5"><a class="logo mb-3" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M20 6C12 6 6 12 6 21c0 6 2 10 4 15 2 6 2 22 8 22 5 0 4-14 9-14h10c5 0 4 14 9 14 6 0 6-16 8-22 2-5 4-9 4-15 0-9-6-15-14-15-5 0-8 3-12 3s-7-3-12-3z"/></svg></span><span>SmileCare<small>Dental Studio</small></span></a><p class="mt-3">Friendly, painless dental care for the whole family.</p></div>
+        <div class="col-6 col-md-3"><h6 class="text-white">Quick links</h6><ul class="list-unstyled d-grid gap-2"><li><a href="#treatments">Treatments</a></li><li><a href="#book">Book appointment</a></li><li><a href="#doctors">Our doctors</a></li><li><a href="#" data-bs-toggle="modal" data-bs-target="#myBooking">My booking</a></li></ul></div>
+        <div class="col-6 col-md-4"><h6 class="text-white">For clinic staff</h6><ul class="list-unstyled d-grid gap-2"><li><a href="login.html?role=reception"><i class="bi bi-headset me-1"></i>Reception login</a></li><li><a href="login.html?role=doctor"><i class="bi bi-person-badge me-1"></i>Doctor login</a></li></ul></div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="small mb-0">© <span id="year"></span> SmileCare Dental Studio · Sample clinic details — replace with your own.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+919876543210" class="btn btn-light border flex-fill"><i class="bi bi-telephone me-1"></i>Call</a>
+    <a href="#book" class="btn btn-glow flex-fill"><i class="bi bi-calendar-plus me-1"></i>Book now</a>
+  </div>
+
+  <!-- My booking modal -->
+  <div class="modal fade" id="myBooking" tabindex="-1" aria-labelledby="mbTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:22px">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold" id="mbTitle"><i class="bi bi-search text-brand me-2"></i>Find my booking</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <form id="findForm" novalidate>
+          <p class="text-secondary">Enter the Booking ID from your confirmation and your mobile number.</p>
+          <div class="mb-3"><label class="form-label" for="mbRef">Booking ID</label><input class="form-control form-control-lg text-uppercase" id="mbRef" placeholder="e.g. SC1042" required></div>
+          <div class="mb-3"><label class="form-label" for="mbPhone">Mobile number</label><input class="form-control form-control-lg" id="mbPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" required></div>
+          <button class="btn btn-glow btn-lg w-100">Show my booking</button>
+        </form>
+        <div id="findResult" class="mt-3"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
